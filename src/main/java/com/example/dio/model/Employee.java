@@ -1,6 +1,8 @@
 package com.example.dio.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -17,12 +19,15 @@ public class Employee {
     private Long id;
 
     @Column(name = "emp_name")
+    @NotBlank(message = "Name must not be blank")
     private String name;
 
     @Column(name = "dept")
+    @NotBlank(message = "Department must not be blank")
     private String department;
 
     @Column(name = "email")
+    @Email(message = "Invalid email")
     private String email;
 
 }
